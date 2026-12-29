@@ -132,13 +132,21 @@ Consideración: El uso de S3 puede generar cargos por almacenamiento, solicitude
   Fase	                                  Funcionalidad	Estado
   
 1	Desarrollo del simulador AWS	            ✅ Implementado
+
 2	Alojamiento web en Amazon S3	            ✅ Implementado
+
 3	Repositorio público en GitHub	            ✅ Implementado
+
 4	Autenticación OIDC con AWS IAM	          ✅ Implementado
+
 5	Automatización CI/CD	                    ✅ Implementado
+
 6	Separación de preguntas en JSON	          📋 Planeado
+
 7	Implementación de HTTPS	                  📋 Planeado
+
 8	Estadísticas e historial de resultados	  💡 Propuesto
+
 9	Evaluación de sostenibilidad económica	  💡 Futuro
 
 
