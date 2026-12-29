@@ -10,8 +10,8 @@ Aplicación web estática e interactiva para practicar exámenes de certificaci�
 
 **¿Qué contiene el proyecto?**
 
-• **Interfaz y lógica web (index.html):** Aplicación desarrollada con HTML5, CSS3 y JavaScript puro que ejecuta simuladores cronometrados (con modo práctica e historial) directamente en el navegador, sin necesidad de servidores ni bases de datos.
-*• **Pipeline de despliegue (.github/workflows/deploy-s3.yml):** Flujo automatizado en GitHub Actions que conecta el repositorio con AWS.
+* **Interfaz y lógica web (`index.html`):** Aplicación desarrollada con HTML5, CSS3 y JavaScript puro que ejecuta simuladores cronometrados (con modo práctica e historial) directamente en el navegador, sin necesidad de servidores ni bases de datos.
+* **Pipeline de despliegue (`.github/workflows/deploy-s3.yml`):** Flujo automatizado en GitHub Actions que conecta el repositorio con AWS.
 
 **Problema que resuelve**
 
