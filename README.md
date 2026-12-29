@@ -1,23 +1,20 @@
 # Cloud Certification Exam Simulator
 Plataforma interactiva de preparación para certificaciones en la nube
 
-1.Descripción del proyecto
+1. Descripción del proyecto
 
 Cloud Certification Exam Simulator es una aplicación web interactiva diseñada para facilitar la preparación de certificaciones relacionadas con tecnologías de computación en la nube.
 
 La plataforma permite a los usuarios practicar sus conocimientos mediante cuestionarios de evaluación, ofreciendo una alternativa accesible para reforzar conceptos técnicos antes de presentar un examen de certificación.
 
 Actualmente, el proyecto está enfocado en Amazon Web Services (AWS), con planes de expansión hacia Microsoft Azure.
-
 El simulador fue desarrollado utilizando HTML, CSS y JavaScript, y está alojado en Amazon S3 mediante una arquitectura web estática.
 
-Acceder al simulador: https://exam-simulator-practica.s3.us-east-1.amazonaws.com/index.html
+➤ Acceder al simulador: https://exam-simulator-practica.s3.us-east-1.amazonaws.com/index.html
 
-Arquitectura de la solución
+➤ Arquitectura de la solución: ![Arquitectura Cloud Certification Exam Simulator](docs/architecture.png)
 
-![Arquitectura Cloud Certification Exam Simulator](docs/architecture.png)
-
-2.Problemática que resuelve
+2. Problemática que resuelve
 
 La preparación para certificaciones tecnológicas puede representar diferentes desafíos:
 
@@ -33,155 +30,144 @@ El proyecto busca proporcionar una herramienta gratuita, accesible desde un nave
 
 Sus principales objetivos son:
 
-Facilitar la práctica de conocimientos sobre servicios de nube.
-Permitir evaluaciones interactivas.
-Proporcionar retroalimentación sobre los resultados.
-Reducir las barreras de acceso a herramientas de preparación.
-Incorporar progresivamente nuevas certificaciones.
+➤ Facilitar la práctica de conocimientos sobre servicios de nube.
+➤ Permitir evaluaciones interactivas.
+➤ Proporcionar retroalimentación sobre los resultados.
+➤ Reducir las barreras de acceso a herramientas de preparación.
+➤ Incorporar progresivamente nuevas certificaciones.
 
-3.Arquitectura tecnológica
+3. Arquitectura tecnológica
 
 El proyecto utiliza una arquitectura serverless basada en alojamiento web estático, sin necesidad de administrar servidores tradicionales.
 
-Componentes principales
-Tecnología	Función
-HTML5	Estructura de la aplicación
-CSS3	Diseño e interfaz visual
-JavaScript	Lógica interactiva del simulador
-GitHub	Repositorio y control de versiones
-GitHub Actions	Integración y despliegue continuos
-OpenID Connect (OIDC)	Autenticación federada
-AWS IAM	Administración de roles y permisos
-Amazon S3	Almacenamiento y alojamiento web
+Componentes principales:
+
+Tecnología	                    Función
+HTML5	                  Estructura de la aplicación
+CSS3	                  Diseño e interfaz visual
+JavaScript	            Lógica interactiva del simulador
+GitHub	                Repositorio y control de versiones
+GitHub Actions	        Integración y despliegue continuos
+OpenID Connect (OIDC)	  Autenticación federada
+AWS IAM	                Administración de roles y permisos
+Amazon S3	              Almacenamiento y alojamiento web
+
 Funcionamiento de la arquitectura
 
 Flujo de desarrollo y publicación:
-
-El desarrollador actualiza el código fuente en GitHub.
-Los cambios se registran mediante un commit en la rama main.
-GitHub Actions detecta automáticamente la actualización.
-El workflow solicita autenticación temporal mediante OIDC.
-AWS IAM valida la identidad y autoriza el uso del rol configurado.
-GitHub Actions publica el archivo index.html en Amazon S3.
-Amazon S3 proporciona acceso público al simulador.
+➤ El desarrollador actualiza el código fuente en GitHub.
+➤ Los cambios se registran mediante un commit en la rama main.
+➤ GitHub Actions detecta automáticamente la actualización.
+➤ El workflow solicita autenticación temporal mediante OIDC.
+➤ AWS IAM valida la identidad y autoriza el uso del rol configurado.
+➤ GitHub Actions publica el archivo index.html en Amazon S3.
+➤ Amazon S3 proporciona acceso público al simulador.
 
 Flujo de los usuarios:
-
-El usuario ingresa a la dirección pública del simulador.
-Amazon S3 entrega el archivo HTML.
-El navegador ejecuta el código JavaScript.
-El usuario interactúa con los cuestionarios.
-Los resultados se calculan en el navegador.
+➤ El usuario ingresa a la dirección pública del simulador.
+➤ Amazon S3 entrega el archivo HTML.
+➤ El navegador ejecuta el código JavaScript.
+➤ El usuario interactúa con los cuestionarios.
+➤ Los resultados se calculan en el navegador.
 
 Esta arquitectura permite ejecutar el simulador sin un servidor de aplicaciones dedicado.
 
-4.Seguridad
+4. Seguridad
 
 La solución incorpora diferentes mecanismos de seguridad.
 
-Autenticación entre GitHub y AWS
-
+➤ Autenticación entre GitHub y AWS
 Se implementó OpenID Connect (OIDC) para permitir que GitHub Actions se autentique en AWS mediante credenciales temporales.
-
 Esto evita almacenar claves permanentes de acceso a AWS dentro del repositorio.
 
-Control de permisos
-
+➤ Control de permisos
 El rol IAM utilizado para el despliegue tiene permisos limitados:
-
 s3:ListBucket: consultar objetos del bucket.
 s3:PutObject: publicar y actualizar archivos.
 
 La política está restringida al bucket:
-
 exam-simulator-practica
 
-Acceso público
-
+➤ Acceso público
 El sitio utiliza una política de lectura pública mediante s3:GetObject.
-
 Los visitantes pueden consultar el contenido, pero esta política no les concede permisos para modificar o eliminar archivos.
-
 Limitación actual: El endpoint de alojamiento web de S3 utiliza HTTP. Se contempla incorporar HTTPS mediante Amazon CloudFront en una etapa posterior.
 
-5.Automatización CI/CD
-
+5. Automatización CI/CD
 Uno de los principales componentes técnicos del proyecto es la automatización de publicaciones.
 
 Se implementó un workflow denominado:
-
 deploy-s3.yml
 
 Ubicado en:
-
 .github/workflows/
 
 Beneficios de la automatización
-Eliminación de cargas manuales de archivos.
-Reducción de errores operativos.
-Control de versiones del código fuente.
-Publicaciones repetibles.
-Integración segura entre GitHub y AWS.
-Facilidad para incorporar futuras mejoras.
+➤ Eliminación de cargas manuales de archivos.
+➤ Reducción de errores operativos.
+➤ Control de versiones del código fuente.
+➤ Publicaciones repetibles.
+➤ Integración segura entre GitHub y AWS.
+➤ Facilidad para incorporar futuras mejoras.
 
 El proceso se ejecuta automáticamente cuando se registran cambios en la rama main y también permite ejecuciones manuales.
-
 Actualmente, el despliegue publica el archivo index.html.
 
-6.Optimización de costos
+6. Optimización de costos
 
 La arquitectura fue diseñada considerando los beneficios gratuitos disponibles en AWS y GitHub.
 
 Estrategia de optimización
-Uso de Amazon S3 en lugar de servidores EC2.
-Ejecución de la lógica del simulador en el navegador.
-Ausencia de una base de datos administrada.
-Automatización mediante GitHub Actions.
-Uso de autenticación OIDC sin credenciales permanentes.
-Administración de permisos mediante AWS IAM.
+➤ Uso de Amazon S3 en lugar de servidores EC2.
+➤ Ejecución de la lógica del simulador en el navegador.
+➤ Ausencia de una base de datos administrada.
+➤ Automatización mediante GitHub Actions.
+➤ Uso de autenticación OIDC sin credenciales permanentes.
+➤ Administración de permisos mediante AWS IAM.
 
 Consideración: El uso de S3 puede generar cargos por almacenamiento, solicitudes y transferencia de datos. La arquitectura busca minimizar costos, pero no garantiza un gasto de US$0.
 
-7. 🚀 Evolución del proyecto
-Fase	Funcionalidad	Estado
-1	Desarrollo del simulador AWS	✅ Implementado
-2	Alojamiento web en Amazon S3	✅ Implementado
-3	Repositorio público en GitHub	✅ Implementado
-4	Autenticación OIDC con AWS IAM	✅ Implementado
-5	Automatización CI/CD	✅ Implementado
-6	Separación de preguntas en JSON	📋 Planeado
-7	Implementación de HTTPS	📋 Planeado
-8	Estadísticas e historial de resultados	💡 Propuesto
-9	Evaluación de sostenibilidad económica	💡 Futuro
+7.Evolución del proyecto
+
+  Fase	                                  Funcionalidad	Estado
+1	Desarrollo del simulador AWS	            ✅ Implementado
+2	Alojamiento web en Amazon S3	            ✅ Implementado
+3	Repositorio público en GitHub	            ✅ Implementado
+4	Autenticación OIDC con AWS IAM	          ✅ Implementado
+5	Automatización CI/CD	                    ✅ Implementado
+6	Separación de preguntas en JSON	          📋 Planeado
+7	Implementación de HTTPS	                  📋 Planeado
+8	Estadísticas e historial de resultados	  💡 Propuesto
+9	Evaluación de sostenibilidad económica	  💡 Futuro
 
 
 8.Competencias técnicas demostradas
 
 Este proyecto permite demostrar experiencia práctica en:
 
-Cloud Computing
-Amazon Web Services.
-Amazon S3.
-AWS IAM.
-Arquitecturas web estáticas.
+➤ Cloud Computing
+➤ Amazon Web Services.
+➤ Amazon S3.
+➤ AWS IAM.
+➤ Arquitecturas web estáticas.
 
 DevOps
-GitHub Actions.
-Automatización CI/CD.
-Gestión de versiones.
-Despliegues automatizados.
+➤ GitHub Actions.
+➤ Automatización CI/CD.
+➤ Gestión de versiones.
+➤ Despliegues automatizados.
 
 Seguridad
-OpenID Connect.
-Autenticación federada.
-Políticas IAM.
-Principio de mínimo privilegio.
+➤ OpenID Connect.
+➤ Autenticación federada.
+➤ Políticas IAM.
+➤ Principio de mínimo privilegio.
 
 Desarrollo web
-HTML5.
-CSS3.
-JavaScript.
-Aplicaciones web interactivas.
+➤ HTML5.
+➤ CSS3.
+➤ JavaScript.
+➤ Aplicaciones web interactivas.
 
 9.Conclusión
 
