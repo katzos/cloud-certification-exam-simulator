@@ -28,105 +28,167 @@ La preparación para certificaciones tecnológicas puede representar diferentes 
 
 El proyecto busca proporcionar una herramienta gratuita, accesible desde un navegador web y orientada al aprendizaje autónomo.
 
-Sus principales objetivos son:
+**Sus principales objetivos son:**
 
-➤ Facilitar la práctica de conocimientos sobre servicios de nube.
-➤ Permitir evaluaciones interactivas.
-➤ Proporcionar retroalimentación sobre los resultados.
-➤ Reducir las barreras de acceso a herramientas de preparación.
-➤ Incorporar progresivamente nuevas certificaciones.
+1. Facilitar la práctica de conocimientos sobre servicios de nube.
+2. Permitir evaluaciones interactivas.
+3. Proporcionar retroalimentación sobre los resultados.
+4. Reducir las barreras de acceso a herramientas de preparación.
+5. Incorporar progresivamente nuevas certificaciones.
 
 3. Arquitectura tecnológica
 
 El proyecto utiliza una arquitectura serverless basada en alojamiento web estático, sin necesidad de administrar servidores tradicionales.
 
-Componentes principales:
-
-Tecnología	                    Función
-HTML5	                  Estructura de la aplicación
-CSS3	                  Diseño e interfaz visual
-JavaScript	            Lógica interactiva del simulador
-GitHub	                Repositorio y control de versiones
-GitHub Actions	        Integración y despliegue continuos
-OpenID Connect (OIDC)	  Autenticación federada
-AWS IAM	                Administración de roles y permisos
-Amazon S3	              Almacenamiento y alojamiento web
+| Tecnología | Función |
+|---|---|
+| HTML5 | Estructura de la aplicación |
+| CSS3 | Diseño e interfaz visual |
+| JavaScript | Lógica interactiva del simulador |
+| GitHub | Repositorio y control de versiones |
+| GitHub Actions | Integración y despliegue continuos (CI/CD) |
+| OpenID Connect (OIDC) | Autenticación federada |
+| AWS IAM | Administración de roles y permisos |
+| Amazon S3 | Almacenamiento y alojamiento web |
 
 Funcionamiento de la arquitectura
 
 Flujo de desarrollo y publicación:
-➤ El desarrollador actualiza el código fuente en GitHub.
-➤ Los cambios se registran mediante un commit en la rama main.
-➤ GitHub Actions detecta automáticamente la actualización.
-➤ El workflow solicita autenticación temporal mediante OIDC.
-➤ AWS IAM valida la identidad y autoriza el uso del rol configurado.
-➤ GitHub Actions publica el archivo index.html en Amazon S3.
-➤ Amazon S3 proporciona acceso público al simulador.
+1. El desarrollador actualiza el código fuente en GitHub.
+2. Los cambios se registran mediante un commit en la rama `main`.
+3. GitHub Actions detecta automáticamente la actualización.
+4. El workflow solicita autenticación temporal mediante OIDC.
+5. AWS IAM valida la identidad y autoriza el uso del rol configurado.
+6. GitHub Actions publica el archivo `index.html` en Amazon S3.
+7. Amazon S3 proporciona acceso público al simulador.
 
 Flujo de los usuarios:
-➤ El usuario ingresa a la dirección pública del simulador.
-➤ Amazon S3 entrega el archivo HTML.
-➤ El navegador ejecuta el código JavaScript.
-➤ El usuario interactúa con los cuestionarios.
-➤ Los resultados se calculan en el navegador.
+1. El usuario ingresa a la dirección pública del simulador.
+2. Amazon S3 entrega el archivo HTML.
+3. El navegador ejecuta el código JavaScript.
+4. El usuario interactúa con los cuestionarios.
+5. Los resultados se calculan en el navegador.
 
-Esta arquitectura permite ejecutar el simulador sin un servidor de aplicaciones dedicado.
+**Esta arquitectura permite ejecutar el simulador sin un servidor de aplicaciones dedicado.**
 
 4. Seguridad
 
 La solución incorpora diferentes mecanismos de seguridad.
 
 ➤ Autenticación entre GitHub y AWS
-Se implementó OpenID Connect (OIDC) para permitir que GitHub Actions se autentique en AWS mediante credenciales temporales.
-Esto evita almacenar claves permanentes de acceso a AWS dentro del repositorio.
+Se implementó **OpenID Connect (OIDC)** para permitir que GitHub Actions se autentique en AWS mediante credenciales temporales.
+
+**Beneficios:**
+- Evita almacenar claves permanentes de AWS en GitHub.
+- Permite utilizar autenticación federada.
+- Reduce la exposición de credenciales.
+- Restringe el acceso al repositorio y rama autorizados.
 
 ➤ Control de permisos
-El rol IAM utilizado para el despliegue tiene permisos limitados:
-s3:ListBucket: consultar objetos del bucket.
-s3:PutObject: publicar y actualizar archivos.
+| Permiso | Función |
+|---|---|
+| `s3:ListBucket` | Consultar objetos del bucket |
+| `s3:PutObject` | Publicar y actualizar archivos |
 
-La política está restringida al bucket:
+**Bucket autorizado:**
 exam-simulator-practica
 
 ➤ Acceso público
-El sitio utiliza una política de lectura pública mediante s3:GetObject.
-Los visitantes pueden consultar el contenido, pero esta política no les concede permisos para modificar o eliminar archivos.
-Limitación actual: El endpoint de alojamiento web de S3 utiliza HTTP. Se contempla incorporar HTTPS mediante Amazon CloudFront en una etapa posterior.
+El sitio utiliza una política de lectura pública mediante:
+
+`s3:GetObject`
+
+Esta configuración permite:
+
+- Consultar el contenido del simulador.
+- Acceder a los archivos públicos del sitio.
+- Utilizar la aplicación desde un navegador web.
+
+**Restricciones:**
+
+- Los visitantes no reciben permisos para modificar archivos.
+- Los visitantes no reciben permisos para eliminar objetos.
+- Los visitantes no reciben permisos para cargar archivos.
+
+### ⚠️ Limitación actual
+El endpoint de alojamiento web de Amazon S3 utiliza HTTP.
+Se contempla incorporar **HTTPS mediante Amazon CloudFront** en una etapa posterior.
 
 5. Automatización CI/CD
-Uno de los principales componentes técnicos del proyecto es la automatización de publicaciones.
+Uno de los principales componentes técnicos del proyecto es la automatización de publicaciones mediante **GitHub Actions**.
 
-Se implementó un workflow denominado:
-deploy-s3.yml
+Se implementó un workflow:
+**Nombre del workflow:**
+`deploy-s3.yml`
 
-Ubicado en:
-.github/workflows/
+**Ubicación:**
+`.github/workflows/deploy-s3.yml`
 
-Beneficios de la automatización
-➤ Eliminación de cargas manuales de archivos.
-➤ Reducción de errores operativos.
-➤ Control de versiones del código fuente.
-➤ Publicaciones repetibles.
-➤ Integración segura entre GitHub y AWS.
-➤ Facilidad para incorporar futuras mejoras.
+### 🚀 Beneficios de la automatización
 
-El proceso se ejecuta automáticamente cuando se registran cambios en la rama main y también permite ejecuciones manuales.
-Actualmente, el despliegue publica el archivo index.html.
+- Eliminación de cargas manuales de archivos.
+- Reducción de errores operativos.
+- Control de versiones del código fuente.
+- Publicaciones repetibles.
+- Integración segura entre GitHub y AWS.
+- Facilidad para incorporar futuras mejoras.
+- Optimización del proceso de despliegue.
+
+### ⚙️ Funcionamiento
+
+1. Se registra un cambio en la rama `main`.
+2. GitHub Actions inicia el workflow.
+3. Se descarga el código fuente del repositorio.
+4. Se establece una conexión segura con AWS mediante OIDC.
+5. AWS IAM proporciona credenciales temporales.
+6. El archivo actualizado se publica en Amazon S3.
+7. El simulador queda disponible con la nueva versión.
+
+**El workflow también permite ejecuciones manuales.**
+
+Actualmente, el despliegue publica el archivo `index.html`.
 
 6. Optimización de costos
 
-La arquitectura fue diseñada considerando los beneficios gratuitos disponibles en AWS y GitHub.
+La arquitectura fue diseñada considerando los beneficios gratuitos disponibles en **Amazon Web Services y GitHub**.
 
-Estrategia de optimización
+### 📉 Estrategia de optimización
 
-➤ Uso de Amazon S3 en lugar de servidores EC2.
-➤ Ejecución de la lógica del simulador en el navegador.
-➤ Ausencia de una base de datos administrada.
-➤ Automatización mediante GitHub Actions.
-➤ Uso de autenticación OIDC sin credenciales permanentes.
-➤ Administración de permisos mediante AWS IAM.
+- **Amazon S3:** Alojamiento web estático sin administrar servidores EC2.
 
-Consideración: El uso de S3 puede generar cargos por almacenamiento, solicitudes y transferencia de datos. La arquitectura busca minimizar costos, pero no garantiza un gasto de US$0.
+- **JavaScript:** Ejecución de la lógica del simulador directamente en el navegador.
+
+- **Sin base de datos:** No se requiere actualmente un servicio de almacenamiento de resultados.
+
+- **GitHub Actions:** Automatización de publicaciones mediante workflows.
+
+- **OpenID Connect:** Autenticación mediante credenciales temporales.
+
+- **AWS IAM:** Administración de permisos sin servicios adicionales de autenticación para el despliegue.
+
+### 📊 Recursos utilizados
+
+| Servicio | Uso en el proyecto |
+|---|---|
+| Amazon S3 | Alojamiento del simulador |
+| GitHub | Control de versiones |
+| GitHub Actions | Automatización CI/CD |
+| AWS IAM | Administración de permisos |
+| AWS STS | Credenciales temporales |
+| OIDC | Autenticación federada |
+
+### ⚠️ Consideraciones de costos
+
+La arquitectura busca mantener los costos operativos al mínimo.
+
+Sin embargo, el uso de Amazon S3 puede generar cargos dependiendo de:
+
+- Almacenamiento utilizado.
+- Cantidad de solicitudes.
+- Transferencia de datos.
+- Beneficios gratuitos disponibles en la cuenta AWS.
+
+**El objetivo es mantener una solución accesible, escalable y económicamente sostenible.**
 
 7.Evolución del proyecto
 
