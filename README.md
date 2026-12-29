@@ -118,6 +118,7 @@ Actualmente, el despliegue publica el archivo index.html.
 La arquitectura fue diseñada considerando los beneficios gratuitos disponibles en AWS y GitHub.
 
 Estrategia de optimización
+
 ➤ Uso de Amazon S3 en lugar de servidores EC2.
 ➤ Ejecución de la lógica del simulador en el navegador.
 ➤ Ausencia de una base de datos administrada.
@@ -129,54 +130,54 @@ Consideración: El uso de S3 puede generar cargos por almacenamiento, solicitude
 
 7.Evolución del proyecto
 
-  Fase	                                  Funcionalidad	Estado
-  
-1	Desarrollo del simulador AWS	            ✅ Implementado
-
-2	Alojamiento web en Amazon S3	            ✅ Implementado
-
-3	Repositorio público en GitHub	            ✅ Implementado
-
-4	Autenticación OIDC con AWS IAM	          ✅ Implementado
-
-5	Automatización CI/CD	                    ✅ Implementado
-
-6	Separación de preguntas en JSON	          📋 Planeado
-
-7	Implementación de HTTPS	                  📋 Planeado
-
-8	Estadísticas e historial de resultados	  💡 Propuesto
-
-9	Evaluación de sostenibilidad económica	  💡 Futuro
+| Fase | Funcionalidad | Estado |
+|:---:|---|---|
+| 1 | Desarrollo del simulador AWS | ✅ Implementado |
+| 2 | Alojamiento web en Amazon S3 | ✅ Implementado |
+| 3 | Repositorio público en GitHub | ✅ Implementado |
+| 4 | Autenticación OIDC con AWS IAM | ✅ Implementado |
+| 5 | Automatización CI/CD | ✅ Implementado |
+| 6 | Separación de preguntas en JSON | 📋 Planeado |
+| 7 | Implementación de HTTPS | 📋 Planeado |
+| 8 | Estadísticas e historial de resultados | 💡 Propuesto |
+| 9 | Evaluación de sostenibilidad económica | 💡 Futuro |
 
 
-8.Competencias técnicas demostradas
+8. Competencias técnicas demostradas
 
 Este proyecto permite demostrar experiencia práctica en:
 
-➤ Cloud Computing
-➤ Amazon Web Services.
-➤ Amazon S3.
-➤ AWS IAM.
-➤ Arquitecturas web estáticas.
+### ☁️ Cloud Computing
 
-DevOps
-➤ GitHub Actions.
-➤ Automatización CI/CD.
-➤ Gestión de versiones.
-➤ Despliegues automatizados.
+- Amazon Web Services (AWS)
+- Amazon S3
+- AWS Identity and Access Management (IAM)
+- Arquitecturas web estáticas
+- Administración de infraestructura en la nube
 
-Seguridad
-➤ OpenID Connect.
-➤ Autenticación federada.
-➤ Políticas IAM.
-➤ Principio de mínimo privilegio.
+### ⚙️ DevOps
 
-Desarrollo web
-➤ HTML5.
-➤ CSS3.
-➤ JavaScript.
-➤ Aplicaciones web interactivas.
+- GitHub Actions
+- Automatización CI/CD
+- Control y gestión de versiones con GitHub
+- Despliegues automatizados en Amazon S3
+- Integración entre servicios de nube
+
+### 🔐 Seguridad
+
+- OpenID Connect (OIDC)
+- Autenticación federada
+- Políticas y roles de AWS IAM
+- Principio de mínimo privilegio
+- Credenciales temporales mediante AWS STS
+
+### 💻 Desarrollo web
+
+- HTML5
+- CSS3
+- JavaScript
+- Desarrollo de aplicaciones web interactivas
+- Alojamiento de sitios web estáticos
 
 9.Conclusión
 
