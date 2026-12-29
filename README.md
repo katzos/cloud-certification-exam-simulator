@@ -18,11 +18,11 @@ El simulador fue desarrollado utilizando HTML, CSS y JavaScript, y está alojado
 
 La preparación para certificaciones tecnológicas puede representar diferentes desafíos:
 
-Accesibilidad: algunas plataformas de práctica requieren suscripciones o pagos.
-Disponibilidad: los usuarios necesitan herramientas accesibles desde cualquier ubicación.
-Práctica continua: es importante reforzar conocimientos mediante evaluaciones.
-Diversidad de contenido: los estudiantes pueden necesitar practicar diferentes certificaciones.
-Simplicidad: no todos los usuarios requieren una plataforma compleja con registro y autenticación.
+- **Accesibilidad:** Algunas plataformas de práctica requieren suscripciones o pagos.
+- **Disponibilidad:** Los usuarios necesitan herramientas accesibles desde cualquier ubicación.
+- **Práctica continua:** Es importante reforzar conocimientos mediante evaluaciones.
+- **Diversidad de contenido:** Los estudiantes pueden necesitar practicar diferentes certificaciones.
+- **Simplicidad:** No todos los usuarios requieren una plataforma compleja con registro y autenticación.
 
 ✅ Solución propuesta
 
