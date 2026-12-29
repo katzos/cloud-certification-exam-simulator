@@ -130,6 +130,7 @@ Consideración: El uso de S3 puede generar cargos por almacenamiento, solicitude
 7.Evolución del proyecto
 
   Fase	                                  Funcionalidad	Estado
+  
 1	Desarrollo del simulador AWS	            ✅ Implementado
 2	Alojamiento web en Amazon S3	            ✅ Implementado
 3	Repositorio público en GitHub	            ✅ Implementado
