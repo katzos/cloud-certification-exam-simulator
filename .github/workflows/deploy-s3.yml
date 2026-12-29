@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'index.html'
+      - '.github/workflows/deploy-s3.yml'
+
   workflow_dispatch:
 
 permissions:
